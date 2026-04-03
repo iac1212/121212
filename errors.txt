@@ -1,0 +1,67 @@
+81:interface FirestoreErrorInfo {
+82:  error: string;
+100:function handleFirestoreError(error: unknown, operationType: OperationType, path: string | null) {
+101:  const errInfo: FirestoreErrorInfo = {
+102:    error: error instanceof Error ? error.message : String(error),
+119:  const errorString = JSON.stringify(errInfo);
+120:  console.error('Firestore Error: ', errorString);
+121:  throw new Error(errorString);
+662:export class ErrorBoundary extends Component<any, any> {
+665:    (this as any).state = { hasError: false, error: null };
+668:  static getDerivedStateFromError(error: any) {
+669:    return { hasError: true, error };
+672:  componentDidCatch(error: any, errorInfo: any) {
+673:    console.error("ErrorBoundary caught an error", error, errorInfo);
+677:    if ((this as any).state.hasError) {
+683:            An unexpected error has occurred in the grid. Please restart the session.
+744:  const [user, loading, error] = useAuthState(auth);
+749:  const [authError, setAuthError] = useState('');
+793:        handleFirestoreError(err, OperationType.LIST, 'messages');
+806:      setAuthError(`Too many attempts. Please wait ${loginCooldown}s.`);
+809:    setAuthError('');
+833:        setAuthError('이메일 로그인이 비활성화되어 있습니다. Firebase 콘솔에서 "Email/Password"를 활성화하거나 Google 로그인을 이용해 주세요.');
+835:        setAuthError('Security Alert: The password is too weak.');
+837:        setAuthError('Invalid ID or Access Key.');
+839:        setAuthError('This ID is already taken.');
+841:        setAuthError(err.message);
+847:    setAuthError('');
+870:      setAuthError(err.message);
+887:      const handledError = handleFirestoreError(err, OperationType.CREATE, 'messages');
+888:      console.error("Error sending message:", handledError.message);
+949:  const [guildError, setGuildError] = useState('');
+985:          const handledError = handleFirestoreError(err, OperationType.GET, `gameData/${user.uid}`);
+986:          console.error("Error loading game data:", handledError.message);
+1016:          const handledError = handleFirestoreError(err, OperationType.WRITE, `gameData/${user.uid}`);
+1017:          console.error("Error saving game data:", handledError.message);
+1048:        handleFirestoreError(err, OperationType.GET, `gameData/${user.uid}`);
+1060:      handleFirestoreError(err, OperationType.LIST, 'guilds');
+1074:        handleFirestoreError(err, OperationType.GET, `guilds/${userProfile.guildId}`);
+1089:        handleFirestoreError(err, OperationType.LIST, `guildMessages/${userProfile.guildId}/messages`);
+1118:      handleFirestoreError(err, OperationType.WRITE, 'guilds');
+1156:      handleFirestoreError(err, OperationType.WRITE, `guilds/${guildId}`);
+1168:        setGuildError("가입 후 3일이 지나야 탈퇴할 수 있습니다.");
+1188:      handleFirestoreError(err, OperationType.WRITE, `guilds/${userProfile.guildId}`);
+1202:      handleFirestoreError(err, OperationType.WRITE, `guildMessages/${userProfile.guildId}`);
+1209:      setGuildError("특전 칸은 최대 4개입니다.");
+1220:      handleFirestoreError(err, OperationType.WRITE, `guilds/${myGuild.id}`);
+1234:      handleFirestoreError(err, OperationType.WRITE, `guilds/${myGuild.id}`);
+1247:        handleFirestoreError(err, OperationType.GET, `guildRaids/${myGuild.id}`);
+1275:      handleFirestoreError(err, OperationType.WRITE, `guildRaids/${myGuild.id}`);
+1305:      // Silent fail for position updates to avoid spamming errors
+1329:          const handledError = handleFirestoreError(err, OperationType.LIST, 'users');
+1330:          console.error("Error fetching users:", handledError.message);
+1354:        const handledError = handleFirestoreError(err, OperationType.GET, `gameData/${selectedUserForAdmin.uid}`);
+1355:        console.error("Error monitoring user game data:", handledError.message);
+1367:      const handledError = handleFirestoreError(err, OperationType.WRITE, `gameData/${selectedUserForAdmin.uid}`);
+1368:      console.error("Error updating user game data:", handledError.message);
+1465:        console.error("Hand tracking setup failed:", err);
+2402:            {authError && (
+2404:                {authError}
+3190:        guildError={guildError}
+3191:        setGuildError={setGuildError}
+3228:  guildError: string;
+3229:  setGuildError: (err: string) => void;
+3235:  guildError, setGuildError
+3254:        {guildError && (
+3256:            {guildError}
+3257:            <button onClick={() => setGuildError('')} className="ml-4 opacity-50 hover:opacity-100">X</button>

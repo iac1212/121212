@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #000;
+  user-select: none;
+}
+
+canvas {
+  display: block;
+}
+
+/* Custom styles for game elements if needed */
+.game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}

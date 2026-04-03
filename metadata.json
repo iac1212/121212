@@ -1,0 +1,5 @@
+{
+  "name": "네온 스트라이커: 로그라이크 (Neon Striker)",
+  "description": "끊임없이 몰려오는 적들을 물리치고 진화하는 화려한 네온 로그라이크 액션 게임입니다.",
+  "requestFramePermissions": ["camera"]
+}
